@@ -13,7 +13,6 @@ public class CharacterServices(AppDbContext context) : ICharacterServices
         => await context.Characters
             .Select(c => new CharacterResponseDto
             {
-                Id = c.Id,
                 Name = c.Name ?? string.Empty,
                 Game = c.Game ?? string.Empty,
                 Role = c.Role ?? string.Empty
@@ -25,36 +24,39 @@ public class CharacterServices(AppDbContext context) : ICharacterServices
             .Where(c => c.Id == id)
             .Select(c => new CharacterResponseDto
             {
-                Id = c.Id,
                 Name = c.Name ?? string.Empty,
                 Game = c.Game ?? string.Empty,
                 Role = c.Role ?? string.Empty
             })
             .FirstOrDefaultAsync();
 
-    public async Task<CharacterResponseDto> AddCharacterAsync(Character character)
+    public async Task<CharacterResponseDto> AddCharacterAsync(CreateCharacterDto character)
     {
-        character.Id = 0;
-        await context.Characters.AddAsync(character);
+        var entity = new Character
+        {
+            Name = character.Name.Trim(),
+            Game = character.Game.Trim(),
+            Role = character.Role.Trim()
+        };
+        await context.Characters.AddAsync(entity);
         await context.SaveChangesAsync();
         return new CharacterResponseDto
         {
-            Id = character.Id,
-            Name = character.Name ?? string.Empty,
-            Game = character.Game ?? string.Empty,
-            Role = character.Role ?? string.Empty
+            Name = entity.Name ?? string.Empty,
+            Game = entity.Game ?? string.Empty,
+            Role = entity.Role ?? string.Empty
         };
     }
 
-    public async Task<bool> UpdateCharacterAsync(int id, Character character)
+    public async Task<bool> UpdateCharacterAsync(int id, UpdateCharacterDto character)
     {
         var existingCharacter = await context.Characters.FindAsync(id);
         if (existingCharacter is null)
             return false;
 
-        existingCharacter.Name = character.Name;
-        existingCharacter.Game = character.Game;
-        existingCharacter.Role = character.Role;
+        existingCharacter.Name = character.Name.Trim();
+        existingCharacter.Game = character.Game.Trim();
+        existingCharacter.Role = character.Role.Trim();
         await context.SaveChangesAsync();
         return true;
     }
