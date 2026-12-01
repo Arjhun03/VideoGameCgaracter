@@ -1,0 +1,79 @@
+<section class="roster-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Character Roster</h1>
+      <p class="page-subtitle">
+        Browse, filter, and manage your video game heroes, companions, and villains.
+      </p>
+    </div>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        class="btn btn-secondary"
+        [disabled]="loading()"
+        (click)="loadCharacters()"
+      >
+        Refresh
+      </button>
+      <a class="btn btn-primary" routerLink="/characters/new">+ New Character</a>
+    </div>
+  </div>
+
+  <app-character-filter-bar
+    [games]="uniqueGames()"
+    [roles]="uniqueRoles()"
+    [filter]="filter()"
+    [totalCount]="characters().length"
+    [filteredCount]="filteredCharacters().length"
+    (filterChange)="onFilterChange($event)"
+  />
+
+  @if (loading()) {
+    <div class="state-card" role="status">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Loading character roster...</p>
+    </div>
+  } @else if (error()) {
+    <div class="state-card error-card" role="alert">
+      <h2>Unable to Reach Roster API</h2>
+      <p>{{ error() }}</p>
+      <button type="button" class="btn btn-primary" (click)="loadCharacters()">Try Again</button>
+    </div>
+  } @else if (characters().length === 0) {
+    <div class="state-card">
+      <h2>No Characters Yet</h2>
+      <p>Your codex is empty. Create your first video game character to get started.</p>
+      <a class="btn btn-primary" routerLink="/characters/new">Create First Character</a>
+    </div>
+  } @else if (filteredCharacters().length === 0) {
+    <div class="state-card">
+      <h2>No Matching Characters</h2>
+      <p>Try broadening your search term or resetting the active filters.</p>
+      <button type="button" class="btn btn-secondary" (click)="clearFilters()">Clear Filters</button>
+    </div>
+  } @else {
+    <div class="character-grid">
+      @for (character of filteredCharacters(); track character.id) {
+        <app-character-card
+          [character]="character"
+          (deleteRequested)="requestDelete($event)"
+        />
+      }
+    </div>
+  }
+
+  <app-confirm-dialog
+    [open]="characterPendingDelete() !== null"
+    title="Delete Character"
+    [message]="
+      characterPendingDelete()
+        ? 'Remove ' + characterPendingDelete()!.name + ' from ' + characterPendingDelete()!.game + '?'
+        : ''
+    "
+    confirmLabel="Delete Character"
+    [busy]="deleting()"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()"
+  />
+</section>

@@ -1,0 +1,27 @@
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a class="brand" routerLink="/characters">
+      <span class="brand-emblem" aria-hidden="true">⚔</span>
+      <span class="brand-copy">
+        <span class="brand-title">Character Codex</span>
+        <span class="brand-subtitle">Video Game Roster Manager</span>
+      </span>
+    </a>
+
+    <nav class="nav-actions" aria-label="Primary">
+      <a
+        class="nav-link"
+        routerLink="/characters"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Roster
+        <span class="roster-pill" data-testid="roster-count">{{ totalCharacters() }}</span>
+      </a>
+
+      <a class="btn btn-primary" routerLink="/characters/new">
+        + Add Character
+      </a>
+    </nav>
+  </div>
+</header>

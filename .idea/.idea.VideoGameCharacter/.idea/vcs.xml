@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$/../AngularTestingDemo" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../Campus_Management" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../E-Commerce Product API" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../EF_CORE_PRACTICE" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../Enrollora" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../Gym_Membership_Management_Console_App" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../HostelAllocation" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../MOVIE_TICKET_BOOKING_SYSTEM/MOVIE_TICKET_BOOKING_SYSTEM" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../ProductManagementMVC" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../Retail_Ordering_system" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../StudentCourseEFCore" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../Task Management App" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../TestDemo" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$" vcs="Git" />
+  </component>
+</project>

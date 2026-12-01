@@ -13,6 +13,7 @@ public class CharacterServices(AppDbContext context) : ICharacterServices
         => await context.Characters
             .Select(c => new CharacterResponseDto
             {
+                Id = c.Id,
                 Name = c.Name ?? string.Empty,
                 Game = c.Game ?? string.Empty,
                 Role = c.Role ?? string.Empty
@@ -24,6 +25,7 @@ public class CharacterServices(AppDbContext context) : ICharacterServices
             .Where(c => c.Id == id)
             .Select(c => new CharacterResponseDto
             {
+                Id = c.Id,
                 Name = c.Name ?? string.Empty,
                 Game = c.Game ?? string.Empty,
                 Role = c.Role ?? string.Empty
@@ -42,6 +44,7 @@ public class CharacterServices(AppDbContext context) : ICharacterServices
         await context.SaveChangesAsync();
         return new CharacterResponseDto
         {
+            Id = entity.Id,
             Name = entity.Name ?? string.Empty,
             Game = entity.Game ?? string.Empty,
             Role = entity.Role ?? string.Empty

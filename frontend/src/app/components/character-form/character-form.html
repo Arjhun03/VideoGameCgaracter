@@ -1,0 +1,119 @@
+<section class="form-page">
+  <div class="breadcrumb">
+    <a class="back-link" routerLink="/characters">← Back to Roster</a>
+  </div>
+
+  <div class="form-card">
+    <header class="form-header">
+      <h1>{{ isEditMode() ? 'Edit Character' : 'Create New Character' }}</h1>
+      <p>
+        {{
+          isEditMode()
+            ? 'Update the character details below and save your changes.'
+            : 'Add a video game character with their title and combat or story role.'
+        }}
+      </p>
+    </header>
+
+    @if (loadingCharacter()) {
+      <div class="status-box" role="status">Loading character details...</div>
+    } @else if (loadError()) {
+      <div class="error-banner" role="alert">
+        <p>{{ loadError() }}</p>
+        <a class="btn btn-secondary" routerLink="/characters">Return to Roster</a>
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="character-form">
+        @if (submitError()) {
+          <div class="error-banner" role="alert">{{ submitError() }}</div>
+        }
+
+        <div class="field-group">
+          <div class="label-row">
+            <label for="character-name">Character Name</label>
+            <span class="char-count">{{ form.controls.name.value.length }} / 100</span>
+          </div>
+          <input
+            id="character-name"
+            type="text"
+            class="field-control"
+            formControlName="name"
+            placeholder="e.g. Geralt of Rivia"
+            maxlength="100"
+          />
+          @if (hasError('name')) {
+            <p class="field-error">{{ getErrorMessage('name', 'Character name') }}</p>
+          }
+        </div>
+
+        <div class="field-group">
+          <div class="label-row">
+            <label for="character-game">Video Game</label>
+            <span class="char-count">{{ form.controls.game.value.length }} / 100</span>
+          </div>
+          <input
+            id="character-game"
+            type="text"
+            class="field-control"
+            formControlName="game"
+            placeholder="e.g. The Witcher 3: Wild Hunt"
+            maxlength="100"
+          />
+          @if (hasError('game')) {
+            <p class="field-error">{{ getErrorMessage('game', 'Video game') }}</p>
+          }
+        </div>
+
+        <div class="field-group">
+          <div class="label-row">
+            <label for="character-role">Role / Archetype</label>
+            <span class="char-count">{{ form.controls.role.value.length }} / 100</span>
+          </div>
+          <input
+            id="character-role"
+            type="text"
+            class="field-control"
+            formControlName="role"
+            placeholder="e.g. Monster Slayer"
+            maxlength="100"
+          />
+          <div class="role-chips" aria-label="Quick role suggestions">
+            @for (suggestion of roleSuggestions; track suggestion) {
+              <button
+                type="button"
+                class="role-chip"
+                [class.is-selected]="form.controls.role.value === suggestion"
+                (click)="selectRoleSuggestion(suggestion)"
+              >
+                {{ suggestion }}
+              </button>
+            }
+          </div>
+          @if (hasError('role')) {
+            <p class="field-error">{{ getErrorMessage('role', 'Role') }}</p>
+          }
+        </div>
+
+        <div class="form-actions">
+          <a
+            class="btn btn-secondary"
+            [routerLink]="isEditMode() ? ['/characters', characterId()] : ['/characters']"
+          >
+            Cancel
+          </a>
+          <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+            {{
+              submitting()
+                ? isEditMode()
+                  ? 'Saving...'
+                  : 'Creating...'
+                : isEditMode()
+                  ? 'Save Changes'
+                  : 'Create Character'
+            }}
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</section>

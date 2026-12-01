@@ -1,0 +1,55 @@
+<section class="filter-bar" aria-label="Filter characters">
+  <div class="filter-grid">
+    <div class="filter-field search-field">
+      <label class="sr-only" for="character-search">Search characters</label>
+      <input
+        id="character-search"
+        type="search"
+        class="field-control"
+        placeholder="Search by name, game, or role..."
+        [ngModel]="filter().searchTerm"
+        (ngModelChange)="onSearchChange($event)"
+      />
+    </div>
+
+    <div class="filter-field">
+      <label class="sr-only" for="game-filter">Filter by game</label>
+      <select
+        id="game-filter"
+        class="field-control"
+        [ngModel]="filter().selectedGame"
+        (ngModelChange)="onGameChange($event)"
+      >
+        <option value="">All Games</option>
+        @for (game of games(); track game) {
+          <option [value]="game">{{ game }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="filter-field">
+      <label class="sr-only" for="role-filter">Filter by role</label>
+      <select
+        id="role-filter"
+        class="field-control"
+        [ngModel]="filter().selectedRole"
+        (ngModelChange)="onRoleChange($event)"
+      >
+        <option value="">All Roles</option>
+        @for (role of roles(); track role) {
+          <option [value]="role">{{ role }}</option>
+        }
+      </select>
+    </div>
+
+    @if (hasActiveFilters()) {
+      <button type="button" class="btn btn-secondary reset-btn" (click)="resetFilters()">
+        Reset
+      </button>
+    }
+  </div>
+
+  <p class="filter-summary">
+    Showing <strong>{{ filteredCount() }}</strong> of <strong>{{ totalCount() }}</strong> characters
+  </p>
+</section>

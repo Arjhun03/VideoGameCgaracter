@@ -1,0 +1,64 @@
+<section class="detail-page">
+  <div class="breadcrumb">
+    <a class="back-link" routerLink="/characters">← Back to Roster</a>
+  </div>
+
+  @if (loading()) {
+    <div class="detail-card status-panel" role="status">Loading character profile...</div>
+  } @else if (error()) {
+    <div class="detail-card error-panel" role="alert">
+      <h1>Character Unavailable</h1>
+      <p>{{ error() }}</p>
+      <a class="btn btn-primary" routerLink="/characters">Return to Roster</a>
+    </div>
+  } @else if (character(); as char) {
+    <article class="detail-card">
+      <div class="profile-header">
+        <div class="profile-avatar" aria-hidden="true">{{ initials() }}</div>
+        <div class="profile-title">
+          <span class="registry-tag">Codex Entry #{{ char.id }}</span>
+          <h1>{{ char.name }}</h1>
+          <p class="game-subtitle">{{ char.game }}</p>
+        </div>
+      </div>
+
+      <dl class="specs-grid">
+        <div class="spec-item">
+          <dt>Character Name</dt>
+          <dd>{{ char.name }}</dd>
+        </div>
+        <div class="spec-item">
+          <dt>Game Universe</dt>
+          <dd>{{ char.game }}</dd>
+        </div>
+        <div class="spec-item">
+          <dt>Role / Archetype</dt>
+          <dd><span class="role-pill">{{ char.role }}</span></dd>
+        </div>
+        <div class="spec-item">
+          <dt>Registry ID</dt>
+          <dd class="mono">#{{ char.id }}</dd>
+        </div>
+      </dl>
+
+      <div class="detail-actions">
+        <a class="btn btn-primary" [routerLink]="['/characters', char.id, 'edit']">
+          Edit Character
+        </a>
+        <button type="button" class="btn btn-danger" (click)="openDeleteDialog()">
+          Delete Character
+        </button>
+      </div>
+    </article>
+
+    <app-confirm-dialog
+      [open]="confirmOpen()"
+      title="Delete Character"
+      [message]="'Permanently remove ' + char.name + ' from the roster?'"
+      confirmLabel="Delete Character"
+      [busy]="deleting()"
+      (confirmed)="confirmDelete()"
+      (cancelled)="closeDeleteDialog()"
+    />
+  }
+</section>

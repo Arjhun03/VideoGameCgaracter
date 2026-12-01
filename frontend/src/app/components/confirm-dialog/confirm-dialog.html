@@ -1,0 +1,33 @@
+@if (open()) {
+  <div class="dialog-backdrop" (click)="!busy() && cancelled.emit()">
+    <div
+      class="dialog-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirm-dialog-title"
+      (click)="$event.stopPropagation()"
+    >
+      <h2 id="confirm-dialog-title" class="dialog-title">{{ title() }}</h2>
+      <p class="dialog-message">{{ message() }}</p>
+
+      <div class="dialog-actions">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          [disabled]="busy()"
+          (click)="cancelled.emit()"
+        >
+          {{ cancelLabel() }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-danger-solid"
+          [disabled]="busy()"
+          (click)="confirmed.emit()"
+        >
+          {{ busy() ? 'Deleting...' : confirmLabel() }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

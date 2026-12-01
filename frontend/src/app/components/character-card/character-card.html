@@ -1,0 +1,28 @@
+<article class="character-card">
+  <div class="card-top">
+    <div class="avatar" aria-hidden="true">{{ initials() }}</div>
+    <div class="identity">
+      <div class="title-row">
+        <h3 class="character-name">{{ character().name }}</h3>
+        <span class="id-badge">#{{ character().id }}</span>
+      </div>
+      <p class="character-game">{{ character().game }}</p>
+    </div>
+  </div>
+
+  <div class="card-meta">
+    <span class="role-badge">{{ character().role }}</span>
+  </div>
+
+  <div class="card-actions">
+    <a class="btn btn-secondary btn-sm" [routerLink]="['/characters', character().id]">
+      Details
+    </a>
+    <a class="btn btn-secondary btn-sm" [routerLink]="['/characters', character().id, 'edit']">
+      Edit
+    </a>
+    <button type="button" class="btn btn-danger btn-sm" (click)="onDeleteClick()">
+      Delete
+    </button>
+  </div>
+</article>
