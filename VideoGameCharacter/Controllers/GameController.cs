@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using VideoGameCharacter.Dtos;
 using VideoGameCharacter.Models;
 using VideoGameCharacter.Services.Interface;
 
@@ -17,7 +18,7 @@ public class GameController : ControllerBase
 
     // GET /api/game
     [HttpGet]
-    public async Task<ActionResult<List<Character>>> GetAllCharacters()
+    public async Task<ActionResult<List<CharacterResponseDto>>> GetAllCharacters()
         => Ok(await _characterServices.GetAllCharactersAsync());
 
     // Route: GET /api/game/{id}

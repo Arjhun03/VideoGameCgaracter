@@ -1,45 +1,72 @@
+using Microsoft.EntityFrameworkCore;
+using VideoGameCharacter.Data;
+using VideoGameCharacter.Dtos;
 using VideoGameCharacter.Models;
 using VideoGameCharacter.Services.Interface;
 
 namespace VideoGameCharacter.Services;
 
-public class CharacterServices : ICharacterServices
+public class CharacterServices(AppDbContext context) : ICharacterServices
 {
-    private static readonly List<Character> Characters =
-    [
-        new() { Id = 1, Name = "Mario", Game = "Super Mario Bros.", Role = "Hero" },
-        new() { Id = 2, Name = "Link", Game = "The Legend of Zelda", Role = "Hero" },
-        new() { Id = 3, Name = "Bowser", Game = "Super Mario Bros.", Role = "Villain" }
-    ];
 
-    public async Task<List<Character>> GetAllCharactersAsync()
-        => await Task.FromResult(Characters.ToList());
+    public async Task<List<CharacterResponseDto>> GetAllCharactersAsync()
+        => await context.Characters
+            .Select(c => new CharacterResponseDto
+            {
+                Id = c.Id,
+                Name = c.Name ?? string.Empty,
+                Game = c.Game ?? string.Empty,
+                Role = c.Role ?? string.Empty
+            })
+            .ToListAsync();
  
-    public async Task<Character?> GetCharacterByIdAsync(int id) =>
-        await Task.FromResult(Characters.FirstOrDefault(character => character.Id == id));
+    public async Task<CharacterResponseDto?> GetCharacterByIdAsync(int id)
+        => await context.Characters
+            .Where(c => c.Id == id)
+            .Select(c => new CharacterResponseDto
+            {
+                Id = c.Id,
+                Name = c.Name ?? string.Empty,
+                Game = c.Game ?? string.Empty,
+                Role = c.Role ?? string.Empty
+            })
+            .FirstOrDefaultAsync();
 
-    public async Task<Character> AddCharacterAsync( Character character)
+    public async Task<CharacterResponseDto> AddCharacterAsync(Character character)
     {
-        character.Id = Characters.Count == 0 ? 1 : Characters.Max(item => item.Id) + 1;
-        Characters.Add(character);
-        return await Task.FromResult(character);
+        character.Id = 0;
+        await context.Characters.AddAsync(character);
+        await context.SaveChangesAsync();
+        return new CharacterResponseDto
+        {
+            Id = character.Id,
+            Name = character.Name ?? string.Empty,
+            Game = character.Game ?? string.Empty,
+            Role = character.Role ?? string.Empty
+        };
     }
 
     public async Task<bool> UpdateCharacterAsync(int id, Character character)
     {
-        var existingCharacter = Characters.FirstOrDefault(item => item.Id == id);
+        var existingCharacter = await context.Characters.FindAsync(id);
         if (existingCharacter is null)
-            return await Task.FromResult(false);
+            return false;
 
         existingCharacter.Name = character.Name;
         existingCharacter.Game = character.Game;
         existingCharacter.Role = character.Role;
-        return await Task.FromResult(true);
+        await context.SaveChangesAsync();
+        return true;
     }
 
     public async Task<bool> DeleteCharacterAsync(int id)
     {
-        var character = Characters.FirstOrDefault(item => item.Id == id);
-        return await Task.FromResult(character is not null && Characters.Remove(character));
+        var character = await context.Characters.FindAsync(id);
+        if (character is null)
+            return false;
+
+        context.Characters.Remove(character);
+        await context.SaveChangesAsync();
+        return true;
     }
 }
