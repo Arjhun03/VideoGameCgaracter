@@ -43,4 +43,10 @@ describe('CharacterCardComponent', () => {
 
     expect(deleteSpy).toHaveBeenCalledWith(sampleCharacter);
   });
+
+  it('should use a question mark when the character name is blank', () => {
+    fixture.componentRef.setInput('character', { ...sampleCharacter, name: '   ' });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.avatar')?.textContent?.trim()).toBe('?');
+  });
 });

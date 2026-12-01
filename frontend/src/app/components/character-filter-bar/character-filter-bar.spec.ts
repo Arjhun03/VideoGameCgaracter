@@ -60,4 +60,40 @@ describe('CharacterFilterBarComponent', () => {
       selectedRole: ''
     });
   });
+
+  it('should emit game and role changes while preserving the other filters', () => {
+    const emitSpy = vi.fn();
+    fixture.componentInstance.filterChange.subscribe(emitSpy);
+    fixture.componentRef.setInput('filter', {
+      searchTerm: 'hero',
+      selectedGame: '',
+      selectedRole: ''
+    });
+
+    fixture.componentInstance.onGameChange('Hades');
+    fixture.componentInstance.onRoleChange('Protagonist');
+
+    expect(emitSpy).toHaveBeenNthCalledWith(1, {
+      searchTerm: 'hero', selectedGame: 'Hades', selectedRole: ''
+    });
+    expect(emitSpy).toHaveBeenNthCalledWith(2, {
+      searchTerm: 'hero', selectedGame: '', selectedRole: 'Protagonist'
+    });
+  });
+
+  it('should show reset only when a filter is active and treat whitespace search as inactive', () => {
+    fixture.componentRef.setInput('filter', {
+      searchTerm: '   ', selectedGame: '', selectedRole: ''
+    });
+    fixture.detectChanges();
+    expect(fixture.componentInstance.hasActiveFilters()).toBe(false);
+    expect(fixture.nativeElement.querySelector('.reset-btn')).toBeNull();
+
+    fixture.componentRef.setInput('filter', {
+      searchTerm: '', selectedGame: '', selectedRole: 'Boss'
+    });
+    fixture.detectChanges();
+    expect(fixture.componentInstance.hasActiveFilters()).toBe(true);
+    expect(fixture.nativeElement.querySelector('.reset-btn')).not.toBeNull();
+  });
 });

@@ -38,4 +38,36 @@ describe('ConfirmDialogComponent', () => {
     expect(cancelSpy).toHaveBeenCalledTimes(1);
     expect(confirmSpy).toHaveBeenCalledTimes(1);
   });
+
+  it('should render supplied content and disable actions while busy', () => {
+    fixture.componentRef.setInput('open', true);
+    fixture.componentRef.setInput('title', 'Remove character');
+    fixture.componentRef.setInput('message', 'This cannot be undone.');
+    fixture.componentRef.setInput('confirmLabel', 'Remove');
+    fixture.componentRef.setInput('cancelLabel', 'Keep');
+    fixture.componentRef.setInput('busy', true);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Remove character');
+    expect(fixture.nativeElement.textContent).toContain('This cannot be undone.');
+    const buttons = fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLButtonElement>;
+    expect(buttons[0].disabled).toBe(true);
+    expect(buttons[1].disabled).toBe(true);
+  });
+
+  it('should cancel on Escape only when open and not busy', () => {
+    const cancelSpy = vi.fn();
+    fixture.componentInstance.cancelled.subscribe(cancelSpy);
+
+    fixture.componentInstance.onEscape();
+    expect(cancelSpy).not.toHaveBeenCalled();
+
+    fixture.componentRef.setInput('open', true);
+    fixture.componentInstance.onEscape();
+    expect(cancelSpy).toHaveBeenCalledTimes(1);
+
+    fixture.componentRef.setInput('busy', true);
+    fixture.componentInstance.onEscape();
+    expect(cancelSpy).toHaveBeenCalledTimes(1);
+  });
 });
