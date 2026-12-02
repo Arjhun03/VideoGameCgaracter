@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="VideoGameCharacter.UnitTests/VideoGameCharacter.UnitTests.csproj" />
+  <Project Path="VideoGameCharacter/VideoGameCharacter.csproj" />
+</Solution>
